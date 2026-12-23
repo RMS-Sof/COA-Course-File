@@ -1,233 +1,132 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>COA Course File</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<title>COA Course Dashboard</title>
 <style>
-:root{--bg:#eef1fb;--ink:#2e3152;--soft:#5d6183;--card:#fff;--lav:#ddd6fb;--mint:#cdeee0;--peach:#ffdccb;--sky:#cfe6fb;--butter:#fff0bd;--line:#c3c7e4}
+:root{--bg:#f7f5fb;--card:#fff;--ink:#27243a;--line:#d5d0e4;--acc:#56479c;--on:#fff;--p1:#e4ecff;--p2:#ffe6ee;--p3:#e0f5ea;--p4:#fff1d9;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden}
-body{background:var(--bg);color:var(--ink);font:400 15px/1.3 "Atkinson Hyperlegible",system-ui,sans-serif}
-.app{height:100vh;height:100dvh;display:grid;gap:12px;padding:12px;grid-template-columns:minmax(210px,1fr) minmax(0,3fr) minmax(210px,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"head head head" "lec stage lab"}
-header{grid-area:head;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--lav);border-radius:18px;padding:10px 18px}
-h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif}
-h1{font-size:clamp(17px,2.4vw,25px)}
-h2{font-size:15px;margin-bottom:6px}
-.progress{display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap}
-.bits{display:flex;gap:3px}
-.bits i{width:14px;height:18px;border-radius:4px;background:#fff}
-.bits i.on{background:#7fcfae}
-aside{display:flex;flex-direction:column;min-height:0;background:var(--card);border-radius:18px;padding:12px}
-#lec{grid-area:lec} #lab{grid-area:lab}
-.list{flex:1;min-height:0;display:flex;flex-direction:column;gap:5px}
-/* lectures hang off a system bus */
-.bus{position:relative;padding-left:22px}
-.bus::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:5px;border-radius:3px;background:var(--line)}
-.item{position:relative;flex:1;min-height:0;max-height:66px;display:flex;align-items:center;gap:9px;width:100%;border:2px solid transparent;border-radius:12px;background:var(--c);color:inherit;font:inherit;text-align:left;padding:2px 9px;cursor:pointer}
-.bus .item::before{content:"";position:absolute;left:-17px;width:15px;height:3px;background:var(--line)}
-.item:hover{border-color:var(--line)}
-.item[aria-pressed="true"]{border-color:var(--ink);font-weight:700}
-.bus .item[aria-pressed="true"]::before{background:var(--ink)}
-button:focus-visible,a:focus-visible{outline:3px solid #6c63d9;outline-offset:1px}
-.num{flex:none;width:24px;height:24px;border-radius:7px;background:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
-.done .num{background:#7fcfae}
-.group{font:700 15px "Bricolage Grotesque",system-ui,sans-serif;margin-top:4px}
-main{grid-area:stage;display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--card);border-radius:18px;padding:12px;gap:10px}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.bar h2{margin:0;font-size:clamp(15px,1.7vw,19px)}
-.actions{display:flex;gap:6px}
-.btn{border:0;border-radius:999px;padding:7px 13px;background:var(--mint);color:var(--ink);font:700 13px "Atkinson Hyperlegible",system-ui,sans-serif;text-decoration:none;cursor:pointer}
-.btn.yt{background:var(--peach)}
-.screen{flex:1;min-height:0;position:relative;border-radius:12px;overflow:hidden;background:var(--sky)}
-.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.msg{position:absolute;inset:0}
-.thumb{display:block;position:relative;height:100%}
-.thumb img{width:100%;height:100%;object-fit:contain}
-.thumb span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:var(--peach);color:var(--ink);display:grid;place-items:center;font-size:24px}
-.tabs{display:none}
-[hidden]{display:none!important}
-@media (max-width:860px){
-  .app{gap:8px;padding:8px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,4fr) auto minmax(0,5fr);grid-template-areas:"head" "stage" "tabs" "list"}
-  header{padding:8px 12px}.progress span{display:none}.bits i{width:8px}
-  #lec,#lab{grid-area:list}
-  aside{padding:8px}aside h2{display:none}
-  .tabs{grid-area:tabs;display:grid;grid-template-columns:1fr 1fr;gap:6px}
-  .tabs .btn{background:#fff}.tabs .btn[aria-pressed="true"]{background:var(--lav)}
-  .app:not(.show-lab) #lab,.app.show-lab #lec{display:none}
-}
-@media (max-height:600px){body{font-size:12px}.num{width:18px;height:18px}.list{gap:2px}.group{margin-top:0;font-size:11px}header{padding:5px 14px}}
+body{background:var(--bg);color:var(--ink);font:clamp(11px,1.75vh,16px)/1.25 "Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;gap:1vh;padding:1.2vh 1.2vw}
+h1{font-size:1.55em}
+main{flex:1;min-height:0;display:grid;grid-template-columns:1.35fr 1fr;gap:1.2vw}
+.stage{min-height:0;display:flex;flex-direction:column;gap:1vh}
+.screen{flex:1;min-height:0;background:#000;border-radius:8px;overflow:hidden}
+.screen>*{width:100%;height:100%;border:0;display:block}
+.now{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.now a{color:var(--acc);white-space:nowrap}
+.menu{min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:1vw}
+.col{min-height:0;display:flex;flex-direction:column;gap:1vh}
+figure{min-height:0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.7vh .6vw;display:flex;flex-direction:column;gap:.5vh}
+figure:nth-of-type(1){background:var(--p1)}figure:nth-of-type(2){background:var(--p2)}figure:nth-of-type(3){background:var(--p3)}#c2 figure:nth-of-type(1){background:var(--p4)}#c2 figure:nth-of-type(2){background:var(--p1)}#c2 figure:nth-of-type(3){background:var(--p2)}
+figcaption{font-weight:700;color:var(--acc);border-bottom:2px solid var(--acc);padding-bottom:.3vh}
+figure button,figure a{flex:1;min-height:0;display:flex;align-items:center;width:100%;padding:.55vh 8px;font:inherit;text-align:left;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:5px;cursor:pointer}
+figure button:hover,figure a:hover{border-color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+@media(orientation:portrait){main{grid-template-columns:1fr;grid-template-rows:auto 1fr}.screen{flex:none;aspect-ratio:16/9;max-height:28vh;width:100%}body{font-size:clamp(10px,1.45vh,15px)}}
+/* pastel theme */
+body{background:linear-gradient(135deg,#fde8f1,#eae6ff 50%,#def3f4)}
+h1{background:#d9ccff;border-radius:10px;padding:.6vh 14px}
+.now{background:#fff;border-radius:8px;padding:.6vh 10px}
+.screen{border:6px solid #d9ccff}
+#c1 figure:nth-of-type(1){background:#cfe0ff}
+#c1 figure:nth-of-type(2){background:#ffd3e0}
+#c1 figure:nth-of-type(3){background:#cdefdc}
+#c2 figure:nth-of-type(1){background:#ffe8b8}
+#c2 figure:nth-of-type(2){background:#e3d4ff}
+#c2 figure:nth-of-type(3){background:#ffd9c7}
+figure{border:0}
+figcaption{color:#3d3366;border-bottom-color:#ffffffcc}
+figure button,figure a{background:#ffffffb3;border-color:transparent}
+figure button[aria-pressed=true]{background:#b9a7f0;border-color:#56479c;color:#1f1a36;font-weight:700}
+.screen .poster{display:flex;align-items:center;justify-content:center;background:#e3d4ff center/cover;text-decoration:none}
+.poster span{background:#fff;color:#3d3366;font-weight:700;padding:10px 18px;border-radius:999px}
 </style>
 </head>
 <body>
-<div class="app" id="app">
-  <header>
-    <h1>Computer Organization and Architecture</h1>
-    <div class="progress"><span id="count"></span><div class="bits" id="bits" aria-hidden="true"></div></div>
-  </header>
-
-  <aside id="lec">
-    <h2>Lectures</h2>
-    <div class="list bus" id="lectures"></div>
-  </aside>
-
-  <main>
-    <div class="bar">
-      <h2 id="title"></h2>
-      <div class="actions">
-        <button class="btn" id="mark" type="button"></button>
-        <a class="btn yt" id="open" target="_blank" rel="noopener"></a>
-      </div>
-    </div>
-    <div class="screen">
-      <div id="videoBox"><div id="player"></div></div>
-      <iframe id="tool" title="Course tool" hidden></iframe>
-      <div class="msg" id="msg" hidden></div>
-    </div>
-  </main>
-
-  <nav class="tabs">
-    <button class="btn" type="button" id="tabLec" aria-pressed="true">Lectures</button>
-    <button class="btn" type="button" id="tabLab" aria-pressed="false">Practice and tools</button>
-  </nav>
-
-  <aside id="lab">
-    <h2>Practice and tools</h2>
-    <div class="list" id="tools"></div>
-  </aside>
-</div>
-
+<header><h1>Computer Organization &amp; Architecture: course dashboard</h1></header>
+<main>
+<section class="stage" aria-label="Video player">
+<div class="screen"><div id="player"></div></div>
+<div class="now"><span id="title">Lecture 1</span><a id="yt" href="https://youtu.be/6SI3wd5r0bo" target="_blank" rel="noopener">Watch on YouTube</a></div>
+</section>
+<nav class="menu" aria-label="Course material">
+<div class="col" id="c1"></div>
+<div class="col" id="c2"></div>
+</nav>
+</main>
 <script>
-const videos = [
-  ["0","Lecture 1","6SI3wd5r0bo","--lav"],
-  ["1","COA Introduction","3qRuOw5BN0g","--sky"],
-  ["2","Control Unit","k-1P1Wc17ZQ","--mint"],
-  ["3","Processor Organization","Z_IHljewd-A","--butter"],
-  ["4","Memory System","hxQFcovK-HQ","--peach"],
-  ["5","I/O System","IUn3043q1IM","--lav"],
-  ["+","Content Beyond Syllabus","p6FDKohKS3c","--sky"]
-].map(([num,name,id,c]) => ({num,name,id,c}));
+const G='https://rms-sof.github.io/';
+const videos={
+"COA syllabus":[["0. Lecture 1","6SI3wd5r0bo"],["1. COA introduction","3qRuOw5BN0g"],["2. Control unit","k-1P1Wc17ZQ"],["3. Processor organization","Z_IHljewd-A"],["4. Memory system","hxQFcovK-HQ"],["5. I/O system","IUn3043q1IM"]],
+"Content beyond syllabus":[["Beyond the syllabus","p6FDKohKS3c"]]};
+const col1={"Students’ engagement":[["Engagement activity","COA-student-engagement"],["COA interactive lab","COA-Interactive-Lab"]]};
+const col2={
+"Concept simulation tools":[["Booth’s algorithm","Booth-Algo"],["CPU scheduling","CPU-Scheduling"],["Page replacement","Page-Replacement-Algos"],["Cache mapping (associative)","Cache-Mapping"]],
+"Advanced tools":[["Modern OS & COA","Modern-OS-And-COA"],["COA-AI","COA-AI"],["CPU NPU GPU job scheduler","Modern-CPU-job-routing"],["CPU pipelines","CPU-pipelines"]],
+"COA glossary":[["Open the glossary","COA-Glossary"]]};
 
-const base = "https://rms-sof.github.io/";
-const groups = {
-  "Simulators": [["Booth’s Algorithm","Booth-Algo","--mint"],["CPU Scheduling","CPU-Scheduling","--mint"],["Page Replacement","Page-Replacement-Algos","--mint"],["Cache Mapping","Cache-Mapping","--mint"]],
-  "Student engagement": [["Engagement Activity","COA-student-engagement","--butter"],["COA Interactive Lab","COA-Interactive-Lab","--butter"]],
-  "Reference": [["COA Glossary","COA-Glossary","--peach"]]
-};
-
-const $ = id => document.getElementById(id);
-const canEmbed = location.protocol === "http:" || location.protocol === "https:";
-let current, player, ready = false, buttons = [];
-let done = new Set();
-try { done = new Set(JSON.parse(localStorage.getItem("coa-done")) || []); } catch (e) {}
-
-function makeButton(parent, label, color, num, pick) {
-  const b = document.createElement("button");
-  b.type = "button"; b.className = "item";
-  b.style.setProperty("--c", `var(${color})`);
-  if (num !== null) { const n = document.createElement("span"); n.className = "num"; n.textContent = num; b.append(n); }
-  b.append(label);
-  b.onclick = pick;
-  parent.append(b); buttons.push(b);
-  return b;
-}
-
-videos.forEach(v => v.button = makeButton($("lectures"), v.name, v.c, v.num, () => showVideo(v)));
-for (const [group, list] of Object.entries(groups)) {
-  const h = document.createElement("div"); h.className = "group"; h.textContent = group; $("tools").append(h);
-  list.forEach(([name, path, c]) => {
-    const t = {name, url: base + path + "/"};
-    t.button = makeButton($("tools"), name, c, null, () => showTool(t));
+function group(col,name,items,isVideo){
+  const f=document.createElement('figure');
+  f.style.flex=items.length+1+' 1 0';
+  f.innerHTML='<figcaption></figcaption>';
+  f.firstChild.textContent=name;
+  items.forEach(([label,key])=>{
+    const e=document.createElement(isVideo?'button':'a');
+    e.textContent=label;
+    if(isVideo){e.type='button';e.dataset.id=key;e.setAttribute('aria-pressed',key===current);e.onclick=()=>play(key,label);}
+    else{e.href=G+key+'/';e.target='_blank';e.rel='noopener';}
+    f.append(e);
   });
+  document.getElementById(col).append(f);
 }
 
-function select(item) {
-  current = item;
-  buttons.forEach(b => b.setAttribute("aria-pressed", b === item.button));
-  $("title").textContent = item.name;
+// YouTube IFrame Player API
+let current='6SI3wd5r0bo',player,ready=false,blocked=false;
+// YouTube needs a web address (http/https) to identify the page; without one it shows Error 153
+const canEmbed=/^https?:$/.test(location.protocol)&&location.origin!=='null';
+function fallback(){
+  ready=false;player=null;blocked=true;
+  const s=document.querySelector('.screen');
+  s.innerHTML='<a class="poster" target="_blank" rel="noopener"><span>▶ Play on YouTube</span></a>';
+  poster();
 }
-
-function showThumbnail(v) {
-  $("videoBox").hidden = true;
-  const link = document.createElement("a");
-  link.className = "thumb"; link.href = `https://youtu.be/${v.id}`;
-  link.target = "_blank"; link.rel = "noopener";
-  link.setAttribute("aria-label", `Watch ${v.name} on YouTube`);
-  const img = new Image();
-  img.src = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`; img.alt = "";
-  img.onerror = () => img.remove();
-  const play = document.createElement("span"); play.textContent = "▶";
-  link.append(img, play);
-  $("msg").replaceChildren(link); $("msg").hidden = false;
+function poster(){
+  const a=document.querySelector('.poster');
+  a.href='https://youtu.be/'+current;
+  a.style.backgroundImage='url(https://i.ytimg.com/vi/'+current+'/hqdefault.jpg)';
 }
-
-function showVideo(v) {
-  select(v);
-  $("tool").hidden = true; $("tool").src = "about:blank";
-  $("msg").hidden = true; $("videoBox").hidden = false;
-  $("mark").hidden = false;
-  $("open").href = `https://youtu.be/${v.id}`; $("open").textContent = "Watch on YouTube";
-  update();
-  if (!canEmbed) showThumbnail(v);
-  else if (ready) player.cueVideoById(v.id);
+function play(id,label){
+  current=id;
+  document.getElementById('title').textContent=label;
+  document.getElementById('yt').href='https://youtu.be/'+id;
+  document.querySelectorAll('button[data-id]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+  if(blocked)poster();
+  else if(ready)player.loadVideoById(id);
 }
-
-function showTool(t) {
-  select(t);
-  if (ready) player.pauseVideo();
-  $("videoBox").hidden = true; $("msg").hidden = true; $("mark").hidden = true;
-  $("tool").src = t.url; $("tool").title = t.name; $("tool").hidden = false;
-  $("open").href = t.url; $("open").textContent = "Open in new tab";
+function onYouTubeIframeAPIReady(){
+  if(blocked)return;
+  const f=document.createElement('iframe');
+  f.id='player';
+  f.title='Lecture video';
+  f.referrerPolicy='strict-origin-when-cross-origin';
+  f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen=true;
+  f.src='https://www.youtube.com/embed/'+current+'?enablejsapi=1&rel=0&playsinline=1&origin='+encodeURIComponent(location.origin);
+  document.getElementById('player').replaceWith(f);
+  player=new YT.Player(f,{events:{
+    onReady:()=>{ready=true;if(player.getVideoData().video_id!==current)player.cueVideoById(current);},
+    onError:fallback}});
 }
-
-function update() {
-  videos.forEach(v => v.button.classList.toggle("done", done.has(v.id)));
-  const syllabus = videos.slice(0, 6);
-  const n = syllabus.filter(v => done.has(v.id)).length;
-  $("count").textContent = `${n} of 6 lectures watched`;
-  $("bits").replaceChildren(...syllabus.map(v => { const i = document.createElement("i"); if (done.has(v.id)) i.className = "on"; return i; }));
-  if (current) $("mark").textContent = done.has(current.id) ? "Unmark watched" : "Mark as watched";
-}
-
-function setDone(id, value) {
-  value ? done.add(id) : done.delete(id);
-  try { localStorage.setItem("coa-done", JSON.stringify([...done])); } catch (e) {}
-  update();
-}
-$("mark").onclick = () => setDone(current.id, !done.has(current.id));
-
-[["tabLec", false], ["tabLab", true]].forEach(([id, lab]) => $(id).onclick = () => {
-  $("app").classList.toggle("show-lab", lab);
-  $("tabLec").setAttribute("aria-pressed", !lab);
-  $("tabLab").setAttribute("aria-pressed", lab);
-});
-
-// YouTube IFrame Player API calls this once it has loaded
-window.onYouTubeIframeAPIReady = () => {
-  player = new YT.Player("player", {
-    width: "100%", height: "100%",
-    videoId: current.id || videos[0].id,
-    playerVars: {rel: 0, playsinline: 1, origin: location.origin},
-    events: {
-      onReady: () => { ready = true; if (current.id) player.cueVideoById(current.id); },
-      onStateChange: e => {
-        if (e.data === YT.PlayerState.ENDED) setDone(player.getVideoData().video_id, true);
-      },
-      onError: () => { if (current.id) showThumbnail(current); }
-    }
-  });
-};
-
-showVideo(videos[0]);
-if (canEmbed) {
-  const s = document.createElement("script");
-  s.src = "https://www.youtube.com/iframe_api";
-  s.onerror = () => showThumbnail(current);
-  document.head.append(s);
-}
+for(const [n,i] of Object.entries(videos))group('c1',n,i,true);
+for(const [n,i] of Object.entries(col1))group('c1',n,i,false);
+for(const [n,i] of Object.entries(col2))group('c2',n,i,false);
+</script>
+<script>
+if(canEmbed){const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';t.onerror=fallback;document.body.append(t);}else fallback();
 </script>
 </body>
 </html>
