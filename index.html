@@ -1,302 +1,233 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>COA Course Hub</title>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>COA Course File</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#f6f3ec; --panel:#fbf9f4; --card:#ffffff; --ink:#1d2330; --muted:#6a7080; --line:#e3ded2;
-  --accent:#1f5eff; --accent-soft:#e6edff; --hl:#ffe58a;
-  --c-syl:#1f5eff; --c-bey:#a24bd6; --c-sim:#0c8f6e; --c-act:#d9730d; --c-mod:#d23b5b;
-  --shadow:0 1px 2px rgba(20,25,40,.06),0 6px 18px rgba(20,25,40,.05);
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#12151c; --panel:#171b24; --card:#1d222d; --ink:#e8eaf0; --muted:#9097a8; --line:#2a303d;
-    --accent:#7aa2ff; --accent-soft:#232d4a; --hl:#6b5a14;
-    --c-syl:#7aa2ff; --c-bey:#c58cf0; --c-sim:#3fd0a6; --c-act:#f5a055; --c-mod:#ff7c97;
-    --shadow:none}
-}
-*{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;overflow:hidden}
-a{color:inherit}
-button{font:inherit;color:inherit;cursor:pointer}
-
-/* ---------- Sidebar ---------- */
-aside{width:292px;flex:none;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:20px 16px 14px;gap:14px;z-index:20}
-.brand{display:flex;align-items:center;gap:12px}
-.ring{position:relative;width:46px;height:46px;flex:none}
-.ring svg{transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:5}
-.ring .bg{stroke:var(--line)}
-.ring .fg{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .5s}
-.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:11px}
-.brand h1{font:700 19px/1.15 Georgia,"Times New Roman",serif;margin:0;letter-spacing:-.01em}
-.brand small{color:var(--muted);font-size:12px}
-
-.search{position:relative}
-.search input{width:100%;padding:10px 40px 10px 36px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;outline:none}
-.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted)}
-.search kbd{position:absolute;right:9px;top:50%;transform:translateY(-50%);font:11px ui-monospace,monospace;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--muted);background:var(--panel)}
-
-nav{flex:1;overflow:auto;margin:0 -6px;padding:0 6px}
-nav h2{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:6px 8px 6px}
-.nav-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:10px;position:relative}
-.nav-item:hover{background:var(--accent-soft)}
-.nav-item .dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--c)}
-.nav-item .lbl{flex:1;min-width:0}
-.nav-item .lbl span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:14px}
-.nav-item .lbl em{font-style:normal;font-size:12px;color:var(--muted)}
-.nav-item .cnt{font-size:12px;color:var(--muted);background:var(--bg);border-radius:20px;padding:1px 8px;border:1px solid var(--line)}
-.nav-item.active{background:var(--accent-soft)}
-.nav-item.active::before{content:"";position:absolute;left:-6px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--c)}
-.nav-item.empty{opacity:.35}
-.foot{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;display:flex;justify-content:space-between;gap:8px}
-.foot button{border:0;background:none;color:var(--muted);text-decoration:underline;padding:0;font-size:12px}
-
-/* ---------- Main ---------- */
-main{flex:1;min-width:0;display:flex}
-.scroll{flex:1;min-width:0;overflow:auto;padding:28px clamp(18px,4vw,48px) 80px;scroll-behavior:smooth}
-.hero{max-width:880px;margin:0 auto 8px}
-.hero h2{font:700 clamp(26px,3.4vw,38px)/1.12 Georgia,"Times New Roman",serif;margin:0 0 6px;letter-spacing:-.02em}
-.hero p{margin:0;color:var(--muted);max-width:60ch}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-size:13px;display:inline-flex;gap:6px;align-items:center}
-.chip i{width:8px;height:8px;border-radius:50%;background:var(--c)}
-.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-
-section{max-width:880px;margin:34px auto 0;scroll-margin-top:16px}
-section>header{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;border-bottom:1px solid var(--line);padding-bottom:8px}
-section>header .key{font:700 13px ui-monospace,monospace;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border-radius:6px;padding:2px 8px}
-section>header h3{margin:0;font:700 21px Georgia,serif}
-section>header p{margin:0 0 0 auto;color:var(--muted);font-size:13px;text-align:right}
-
-.grid{display:grid;gap:10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s;position:relative}
-.card:hover{transform:translateY(-1px);border-color:var(--c)}
-.card.sel{border-color:var(--c);outline:2px solid color-mix(in srgb,var(--c) 30%,transparent)}
-.card.done .t{text-decoration:line-through;text-decoration-color:var(--muted);color:var(--muted)}
-.num{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:700 14px ui-monospace,monospace;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent)}
-.body{flex:1;min-width:0}
-.t{font-weight:650;font-size:15.5px}
-.d{color:var(--muted);font-size:13px;margin-top:1px}
-.tags{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
-.tag{font-size:11px;border-radius:6px;padding:1px 7px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
-.tag.type{color:var(--c);border-color:color-mix(in srgb,var(--c) 40%,var(--line))}
-.acts{display:flex;gap:6px;flex:none;align-items:center}
-.btn{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:6px 11px;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.btn:hover{border-color:var(--accent);color:var(--accent)}
-.btn.pri{background:var(--c);color:#fff;border-color:var(--c)}
-.btn.pri:hover{color:#fff;filter:brightness(1.08)}
-.chk{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:none;display:grid;place-items:center;color:transparent}
-.chk:hover{border-color:var(--c)}
-.card.done .chk{background:var(--c);border-color:var(--c);color:#fff}
-mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
-.none{max-width:880px;margin:60px auto;text-align:center;color:var(--muted);display:none}
-.none.show{display:block}
-
-/* ---------- Viewer drawer ---------- */
-.viewer{width:0;flex:none;border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;overflow:hidden;transition:width .28s ease}
-.viewer.open{width:min(52vw,720px)}
-.viewer .bar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);min-width:320px}
-.viewer .bar b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.viewer iframe{flex:1;border:0;background:#fff;min-width:320px}
-.viewer .hint{font-size:12px;color:var(--muted);padding:6px 12px;border-top:1px solid var(--line)}
-
-#menu{display:none}
+:root{--bg:#eef1fb;--ink:#2e3152;--soft:#5d6183;--card:#fff;--lav:#ddd6fb;--mint:#cdeee0;--peach:#ffdccb;--sky:#cfe6fb;--butter:#fff0bd;--line:#c3c7e4}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.3 "Atkinson Hyperlegible",system-ui,sans-serif}
+.app{height:100vh;height:100dvh;display:grid;gap:12px;padding:12px;grid-template-columns:minmax(210px,1fr) minmax(0,3fr) minmax(210px,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"head head head" "lec stage lab"}
+header{grid-area:head;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--lav);border-radius:18px;padding:10px 18px}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+h1{font-size:clamp(17px,2.4vw,25px)}
+h2{font-size:15px;margin-bottom:6px}
+.progress{display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap}
+.bits{display:flex;gap:3px}
+.bits i{width:14px;height:18px;border-radius:4px;background:#fff}
+.bits i.on{background:#7fcfae}
+aside{display:flex;flex-direction:column;min-height:0;background:var(--card);border-radius:18px;padding:12px}
+#lec{grid-area:lec} #lab{grid-area:lab}
+.list{flex:1;min-height:0;display:flex;flex-direction:column;gap:5px}
+/* lectures hang off a system bus */
+.bus{position:relative;padding-left:22px}
+.bus::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:5px;border-radius:3px;background:var(--line)}
+.item{position:relative;flex:1;min-height:0;max-height:66px;display:flex;align-items:center;gap:9px;width:100%;border:2px solid transparent;border-radius:12px;background:var(--c);color:inherit;font:inherit;text-align:left;padding:2px 9px;cursor:pointer}
+.bus .item::before{content:"";position:absolute;left:-17px;width:15px;height:3px;background:var(--line)}
+.item:hover{border-color:var(--line)}
+.item[aria-pressed="true"]{border-color:var(--ink);font-weight:700}
+.bus .item[aria-pressed="true"]::before{background:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid #6c63d9;outline-offset:1px}
+.num{flex:none;width:24px;height:24px;border-radius:7px;background:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.done .num{background:#7fcfae}
+.group{font:700 15px "Bricolage Grotesque",system-ui,sans-serif;margin-top:4px}
+main{grid-area:stage;display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--card);border-radius:18px;padding:12px;gap:10px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bar h2{margin:0;font-size:clamp(15px,1.7vw,19px)}
+.actions{display:flex;gap:6px}
+.btn{border:0;border-radius:999px;padding:7px 13px;background:var(--mint);color:var(--ink);font:700 13px "Atkinson Hyperlegible",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn.yt{background:var(--peach)}
+.screen{flex:1;min-height:0;position:relative;border-radius:12px;overflow:hidden;background:var(--sky)}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.msg{position:absolute;inset:0}
+.thumb{display:block;position:relative;height:100%}
+.thumb img{width:100%;height:100%;object-fit:contain}
+.thumb span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:var(--peach);color:var(--ink);display:grid;place-items:center;font-size:24px}
+.tabs{display:none}
+[hidden]{display:none!important}
 @media (max-width:860px){
-  aside{position:fixed;inset:0 auto 0 0;transform:translateX(-100%);transition:transform .25s;box-shadow:8px 0 30px rgba(0,0,0,.2)}
-  body.nav-open aside{transform:none}
-  #menu{display:grid;position:fixed;right:14px;bottom:14px;z-index:30;width:48px;height:48px;border-radius:50%;border:0;background:var(--accent);color:#fff;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-  .viewer.open{position:fixed;inset:0;width:100%;z-index:25}
-  .card{flex-wrap:wrap}.acts{width:100%;justify-content:flex-end}
-  section>header p{display:none}
+  .app{gap:8px;padding:8px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,4fr) auto minmax(0,5fr);grid-template-areas:"head" "stage" "tabs" "list"}
+  header{padding:8px 12px}.progress span{display:none}.bits i{width:8px}
+  #lec,#lab{grid-area:list}
+  aside{padding:8px}aside h2{display:none}
+  .tabs{grid-area:tabs;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .tabs .btn{background:#fff}.tabs .btn[aria-pressed="true"]{background:var(--lav)}
+  .app:not(.show-lab) #lab,.app.show-lab #lec{display:none}
 }
+@media (max-height:600px){body{font-size:12px}.num{width:18px;height:18px}.list{gap:2px}.group{margin-top:0;font-size:11px}header{padding:5px 14px}}
 </style>
 </head>
 <body>
+<div class="app" id="app">
+  <header>
+    <h1>Computer Organization and Architecture</h1>
+    <div class="progress"><span id="count"></span><div class="bits" id="bits" aria-hidden="true"></div></div>
+  </header>
 
-<aside>
-  <div class="brand">
-    <div class="ring" title="Progress">
-      <svg width="46" height="46" viewBox="0 0 46 46"><circle class="bg" cx="23" cy="23" r="19"/><circle class="fg" id="arc" cx="23" cy="23" r="19" stroke-dasharray="119.4" stroke-dashoffset="119.4"/></svg>
-      <b id="pct">0%</b>
+  <aside id="lec">
+    <h2>Lectures</h2>
+    <div class="list bus" id="lectures"></div>
+  </aside>
+
+  <main>
+    <div class="bar">
+      <h2 id="title"></h2>
+      <div class="actions">
+        <button class="btn" id="mark" type="button"></button>
+        <a class="btn yt" id="open" target="_blank" rel="noopener"></a>
+      </div>
     </div>
-    <div><h1>COA | By Prof. Rahul M. Samant</h1><small>Computer Organization &amp; Architecture</small></div>
-  </div>
-
-  <label class="search">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input id="q" type="search" placeholder="Search course material…" autocomplete="off" aria-label="Search course material">
-    <kbd>/</kbd>
-  </label>
-
-  <nav id="nav" aria-label="Course sections"></nav>
-
-  <div class="foot"><span id="count"></span><button id="reset" title="Clear completion marks">Reset progress</button></div>
-</aside>
-
-<main>
-  <div class="scroll" id="scroll">
-    <div class="hero">
-      <h2>COA Course File | Prof. Rahul M. Samant</h2>
-      <p>Syllabus lectures, beyond syllabus contents, students' engagement activities and modern topics in COA</p>
-      <div class="chips" id="chips"></div>
+    <div class="screen">
+      <div id="videoBox"><div id="player"></div></div>
+      <iframe id="tool" title="Course tool" hidden></iframe>
+      <div class="msg" id="msg" hidden></div>
     </div>
-    <div id="sections"></div>
-    <div class="none" id="none"><h3>No matches</h3><p>Try a broader term such as “cache”, “pipeline” or “booth”.</p></div>
-  </div>
+  </main>
 
-  <div class="viewer" id="viewer" aria-label="Resource viewer">
-    <div class="bar"><b id="vt"></b><a class="btn" id="vo" target="_blank" rel="noopener">Open in new tab ↗</a><button class="btn" id="vc" aria-label="Close viewer">✕</button></div>
-    <iframe id="vf" title="Resource viewer" allow="fullscreen; encrypted-media" allowfullscreen referrerpolicy="no-referrer"></iframe>
-    <div class="hint">If the page stays blank, the site blocks embedding; use “Open in new tab”.</div>
-  </div>
-</main>
-<button id="menu" aria-label="Toggle navigation"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="tabs">
+    <button class="btn" type="button" id="tabLec" aria-pressed="true">Lectures</button>
+    <button class="btn" type="button" id="tabLab" aria-pressed="false">Practice and tools</button>
+  </nav>
+
+  <aside id="lab">
+    <h2>Practice and tools</h2>
+    <div class="list" id="tools"></div>
+  </aside>
+</div>
 
 <script>
-/* ---------- Content (from COA_Course_Material.docx) ---------- */
-const YT = id => "https://youtu.be/" + id;
-const SECTIONS = [
- {id:"a", key:"A", title:"COA Syllabus", sub:"Five units, one lecture each", color:"--c-syl", kind:"Lecture",
-  items:[
-   {n:1,t:"COA Introduction",u:YT("3qRuOw5BN0g"),d:"Basic structure, functional units and instruction execution overview",k:"introduction basics von neumann architecture organization"},
-   {n:2,t:"Control Unit",u:YT("k-1P1Wc17ZQ"),d:"Hardwired and microprogrammed control",k:"control unit microprogram hardwired signals"},
-   {n:3,t:"Processor Organization",u:YT("Z_IHljewd-A"),d:"Datapath, registers, ALU and instruction formats",k:"processor cpu alu registers datapath instruction"},
-   {n:4,t:"Memory System",u:YT("hxQFcovK-HQ"),d:"Memory hierarchy, cache and virtual memory",k:"memory cache hierarchy ram virtual"},
-   {n:5,t:"I/O System",u:YT("IUn3043q1IM"),d:"I/O interfacing, interrupts and DMA",k:"io input output interrupt dma"}]},
- {id:"b", key:"B", title:"Content Beyond Syllabus", sub:"Extended learning", color:"--c-bey", kind:"Lecture",
-  items:[{n:"•",t:"Content Beyond Syllabus",u:YT("p6FDKohKS3c"),d:"Supplementary lecture for curious learners",k:"extra additional advanced enrichment"}]},
- {id:"c", key:"C", title:"SY CSE COA Concept Simulation Tools", sub:"Interactive simulators", color:"--c-sim", kind:"Simulator",
-  items:[
-   {n:1,t:"Booth Algorithm",u:"https://rms-sof.github.io/Booth-Algo/",d:"Step through signed binary multiplication",k:"booth multiplication signed binary arithmetic"},
-   {n:2,t:"CPU Scheduling",u:"https://rms-sof.github.io/CPU-Scheduling/",d:"Visualise scheduling policies",k:"scheduling fcfs sjf round robin gantt process"},
-   {n:3,t:"Page Replacement Algorithms",u:"https://rms-sof.github.io/Page-Replacement-Algos/",d:"Compare page replacement strategies",k:"page replacement fifo lru optimal virtual memory fault"},
-   {n:4,t:"Cache Mapping: Associative Memory",u:"https://rms-sof.github.io/Cache-Mapping/",d:"Direct, associative and set-associative mapping",k:"cache mapping direct associative set hit miss"}]},
- {id:"d", key:"D", title:"Students' Engagement Activities", sub:"Practice and participation", color:"--c-act", kind:"Activity",
-  items:[
-   {n:1,t:"Engagement Activity",u:"https://rms-sof.github.io/COA-student-engagement/",d:"Classroom engagement tasks",k:"engagement quiz participation class"},
-   {n:2,t:"COA Interactive Lab",u:"https://rms-sof.github.io/COA-Interactive-Lab/",d:"Hands-on virtual lab experiments",k:"lab practical experiment hands-on"}]},
- {id:"e", key:"E", title:"Modern COA Concepts", sub:"Contemporary architecture", color:"--c-mod", kind:"Modern",
-  items:[
-   {n:1,t:"Modern OS & COA",u:"https://rms-sof.github.io/Modern-OS-And-COA/",d:"How operating systems interact with hardware today",k:"operating system os modern hardware"},
-   {n:2,t:"COA-AI",u:"https://rms-sof.github.io/COA-AI/",d:"Architecture perspective on AI workloads",k:"ai machine learning accelerator deep learning"},
-   {n:3,t:"CPU NPU GPU Job Scheduler",u:"https://rms-sof.github.io/Modern-CPU-job-routing/",d:"Routing jobs across heterogeneous processors",k:"cpu npu gpu heterogeneous scheduler routing"},
-   {n:4,t:"CPU Pipelines",u:"https://rms-sof.github.io/CPU-pipelines/",d:"Pipeline stages, hazards and throughput",k:"pipeline hazard stall forwarding throughput"}]}
-];
-SECTIONS.forEach(s=>s.items.forEach((it,i)=>{it.id=s.id+(i+1);it.sec=s;it.type=s.kind;
-  it.vid=(it.u.match(/youtu\.be\/([\w-]+)/)||[])[1]||null;
-  it.hay=(it.t+" "+it.d+" "+it.k+" "+s.title+" "+s.kind).toLowerCase();}));
-const ALL = SECTIONS.flatMap(s=>s.items);
+const videos = [
+  ["0","Lecture 1","6SI3wd5r0bo","--lav"],
+  ["1","COA Introduction","3qRuOw5BN0g","--sky"],
+  ["2","Control Unit","k-1P1Wc17ZQ","--mint"],
+  ["3","Processor Organization","Z_IHljewd-A","--butter"],
+  ["4","Memory System","hxQFcovK-HQ","--peach"],
+  ["5","I/O System","IUn3043q1IM","--lav"],
+  ["+","Content Beyond Syllabus","p6FDKohKS3c","--sky"]
+].map(([num,name,id,c]) => ({num,name,id,c}));
 
-/* ---------- State ---------- */
-const $ = s=>document.querySelector(s);
+const base = "https://rms-sof.github.io/";
+const groups = {
+  "Simulators": [["Booth’s Algorithm","Booth-Algo","--mint"],["CPU Scheduling","CPU-Scheduling","--mint"],["Page Replacement","Page-Replacement-Algos","--mint"],["Cache Mapping","Cache-Mapping","--mint"]],
+  "Student engagement": [["Engagement Activity","COA-student-engagement","--butter"],["COA Interactive Lab","COA-Interactive-Lab","--butter"]],
+  "Reference": [["COA Glossary","COA-Glossary","--peach"]]
+};
+
+const $ = id => document.getElementById(id);
+const canEmbed = location.protocol === "http:" || location.protocol === "https:";
+let current, player, ready = false, buttons = [];
 let done = new Set();
-try{ done = new Set(JSON.parse(localStorage.getItem("coa-done")||"[]")); }catch(e){}
-const save = ()=>{ try{ localStorage.setItem("coa-done",JSON.stringify([...done])) }catch(e){} };
-let query="", typeFilter=null, activeSel=null;
-const esc = s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const terms = ()=>query.toLowerCase().split(/\s+/).filter(Boolean);
-function hl(text){
-  let h = esc(text);
-  terms().forEach(t=>{ const r=new RegExp("("+t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig"); h=h.replace(r,"<mark>$1</mark>"); });
-  return h;
-}
-const matches = it => terms().every(t=>it.hay.includes(t)) && (!typeFilter || it.type===typeFilter);
+try { done = new Set(JSON.parse(localStorage.getItem("coa-done")) || []); } catch (e) {}
 
-/* ---------- Render ---------- */
-function render(){
-  const root = $("#sections"); let shown = 0;
-  root.innerHTML = SECTIONS.map(s=>{
-    const its = s.items.filter(matches);
-    shown += its.length;
-    if(!its.length) return "";
-    return `<section id="sec-${s.id}" style="--c:var(${s.color})">
-      <header><span class="key">${s.key}</span><h3>${hl(s.title)}</h3><p>${s.sub}</p></header>
-      <div class="grid">${its.map(card).join("")}</div></section>`;
-  }).join("");
-  $("#none").classList.toggle("show", shown===0);
-  renderNav(); renderChips(); renderProgress();
-  $("#count").textContent = shown+" of "+ALL.length+" items";
-}
-function card(it){
-  return `<article class="card ${done.has(it.id)?"done":""} ${activeSel===it.id?"sel":""}" data-id="${it.id}" style="--c:var(${it.sec.color})">
-    <div class="num">${it.n}</div>
-    <div class="body">
-      <div class="t">${hl(it.t)}</div>
-      <div class="d">${hl(it.d)}</div>
-      <div class="tags"><span class="tag type">${it.type}</span>${it.vid?'<span class="tag">YouTube</span>':'<span class="tag">Web app</span>'}</div>
-    </div>
-    <div class="acts">
-      <button class="btn pri" data-open="${it.id}">Open ▸</button>
-      <a class="btn" href="${it.u}" target="_blank" rel="noopener" aria-label="Open in new tab">↗</a>
-      <button class="chk" data-done="${it.id}" aria-label="Mark as done" title="Mark as done">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></button>
-    </div></article>`;
-}
-function renderNav(){
-  $("#nav").innerHTML = "<h2>Sections</h2>" + SECTIONS.map(s=>{
-    const n = s.items.filter(matches).length, d = s.items.filter(i=>done.has(i.id)).length;
-    return `<button class="nav-item ${n?"":"empty"}" data-go="${s.id}" style="--c:var(${s.color})">
-      <span class="dot"></span><span class="lbl"><span>${s.key}. ${s.title}</span><em>${d}/${s.items.length} done</em></span>
-      <span class="cnt">${n}</span></button>`;}).join("");
-  spy();
-}
-function renderChips(){
-  const types=[...new Set(SECTIONS.map(s=>s.kind))];
-  const col={Lecture:"--c-syl",Simulator:"--c-sim",Activity:"--c-act",Modern:"--c-mod"};
-  $("#chips").innerHTML = `<button class="chip ${!typeFilter?"on":""}" data-type="">All</button>` +
-    types.map(t=>`<button class="chip ${typeFilter===t?"on":""}" data-type="${t}" style="--c:var(${col[t]})"><i></i>${t}</button>`).join("");
-}
-function renderProgress(){
-  const p = Math.round(done.size/ALL.length*100);
-  $("#pct").textContent = p+"%";
-  $("#arc").style.strokeDashoffset = 119.4*(1-p/100);
+function makeButton(parent, label, color, num, pick) {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "item";
+  b.style.setProperty("--c", `var(${color})`);
+  if (num !== null) { const n = document.createElement("span"); n.className = "num"; n.textContent = num; b.append(n); }
+  b.append(label);
+  b.onclick = pick;
+  parent.append(b); buttons.push(b);
+  return b;
 }
 
-/* ---------- Scroll spy ---------- */
-function spy(){
-  const sc=$("#scroll"); let cur=null;
-  SECTIONS.forEach(s=>{const el=$("#sec-"+s.id); if(el && el.offsetTop-sc.scrollTop<160) cur=s.id;});
-  document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.go===cur));
+videos.forEach(v => v.button = makeButton($("lectures"), v.name, v.c, v.num, () => showVideo(v)));
+for (const [group, list] of Object.entries(groups)) {
+  const h = document.createElement("div"); h.className = "group"; h.textContent = group; $("tools").append(h);
+  list.forEach(([name, path, c]) => {
+    const t = {name, url: base + path + "/"};
+    t.button = makeButton($("tools"), name, c, null, () => showTool(t));
+  });
 }
-$("#scroll").addEventListener("scroll",spy,{passive:true});
 
-/* ---------- Viewer ---------- */
-function openItem(id){
-  const it=ALL.find(x=>x.id===id); activeSel=id;
-  const src = it.vid ? "https://www.youtube-nocookie.com/embed/"+it.vid : it.u;
-  $("#vt").textContent = it.sec.key+"."+it.n+"  "+it.t;
-  $("#vo").href = it.u; $("#vf").src = src;
-  $("#viewer").classList.add("open");
-  document.querySelectorAll(".card").forEach(c=>c.classList.toggle("sel",c.dataset.id===id));
+function select(item) {
+  current = item;
+  buttons.forEach(b => b.setAttribute("aria-pressed", b === item.button));
+  $("title").textContent = item.name;
 }
-function closeViewer(){ $("#viewer").classList.remove("open"); $("#vf").src="about:blank"; activeSel=null;
-  document.querySelectorAll(".card.sel").forEach(c=>c.classList.remove("sel")); }
 
-/* ---------- Events ---------- */
-document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-open],[data-done],[data-go],[data-type]");
-  if(e.target.closest("#vc")) return closeViewer();
-  if(!t) return;
-  if(t.dataset.open) openItem(t.dataset.open);
-  else if(t.dataset.done){ const id=t.dataset.done; done.has(id)?done.delete(id):done.add(id); save();
-    t.closest(".card").classList.toggle("done"); renderNav(); renderProgress(); }
-  else if(t.dataset.go!==undefined){ const el=$("#sec-"+t.dataset.go); if(el) $("#scroll").scrollTo({top:el.offsetTop-16,behavior:"smooth"}); document.body.classList.remove("nav-open"); }
-  else if(t.dataset.type!==undefined){ typeFilter=t.dataset.type||null; render(); }
+function showThumbnail(v) {
+  $("videoBox").hidden = true;
+  const link = document.createElement("a");
+  link.className = "thumb"; link.href = `https://youtu.be/${v.id}`;
+  link.target = "_blank"; link.rel = "noopener";
+  link.setAttribute("aria-label", `Watch ${v.name} on YouTube`);
+  const img = new Image();
+  img.src = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`; img.alt = "";
+  img.onerror = () => img.remove();
+  const play = document.createElement("span"); play.textContent = "▶";
+  link.append(img, play);
+  $("msg").replaceChildren(link); $("msg").hidden = false;
+}
+
+function showVideo(v) {
+  select(v);
+  $("tool").hidden = true; $("tool").src = "about:blank";
+  $("msg").hidden = true; $("videoBox").hidden = false;
+  $("mark").hidden = false;
+  $("open").href = `https://youtu.be/${v.id}`; $("open").textContent = "Watch on YouTube";
+  update();
+  if (!canEmbed) showThumbnail(v);
+  else if (ready) player.cueVideoById(v.id);
+}
+
+function showTool(t) {
+  select(t);
+  if (ready) player.pauseVideo();
+  $("videoBox").hidden = true; $("msg").hidden = true; $("mark").hidden = true;
+  $("tool").src = t.url; $("tool").title = t.name; $("tool").hidden = false;
+  $("open").href = t.url; $("open").textContent = "Open in new tab";
+}
+
+function update() {
+  videos.forEach(v => v.button.classList.toggle("done", done.has(v.id)));
+  const syllabus = videos.slice(0, 6);
+  const n = syllabus.filter(v => done.has(v.id)).length;
+  $("count").textContent = `${n} of 6 lectures watched`;
+  $("bits").replaceChildren(...syllabus.map(v => { const i = document.createElement("i"); if (done.has(v.id)) i.className = "on"; return i; }));
+  if (current) $("mark").textContent = done.has(current.id) ? "Unmark watched" : "Mark as watched";
+}
+
+function setDone(id, value) {
+  value ? done.add(id) : done.delete(id);
+  try { localStorage.setItem("coa-done", JSON.stringify([...done])); } catch (e) {}
+  update();
+}
+$("mark").onclick = () => setDone(current.id, !done.has(current.id));
+
+[["tabLec", false], ["tabLab", true]].forEach(([id, lab]) => $(id).onclick = () => {
+  $("app").classList.toggle("show-lab", lab);
+  $("tabLec").setAttribute("aria-pressed", !lab);
+  $("tabLab").setAttribute("aria-pressed", lab);
 });
-$("#q").addEventListener("input",e=>{ query=e.target.value.trim(); render(); });
-document.addEventListener("keydown",e=>{
-  const typing=/INPUT|TEXTAREA/.test(document.activeElement.tagName);
-  if(e.key==="/" && !typing){ e.preventDefault(); $("#q").focus(); $("#q").select(); }
-  else if(e.key==="Escape"){ if(typing && $("#q").value){ $("#q").value=""; query=""; render(); } else if($("#viewer").classList.contains("open")) closeViewer(); else $("#q").blur(); }
-});
-$("#reset").addEventListener("click",()=>{ done.clear(); save(); render(); });
-$("#menu").addEventListener("click",()=>document.body.classList.toggle("nav-open"));
-render();
+
+// YouTube IFrame Player API calls this once it has loaded
+window.onYouTubeIframeAPIReady = () => {
+  player = new YT.Player("player", {
+    width: "100%", height: "100%",
+    videoId: current.id || videos[0].id,
+    playerVars: {rel: 0, playsinline: 1, origin: location.origin},
+    events: {
+      onReady: () => { ready = true; if (current.id) player.cueVideoById(current.id); },
+      onStateChange: e => {
+        if (e.data === YT.PlayerState.ENDED) setDone(player.getVideoData().video_id, true);
+      },
+      onError: () => { if (current.id) showThumbnail(current); }
+    }
+  });
+};
+
+showVideo(videos[0]);
+if (canEmbed) {
+  const s = document.createElement("script");
+  s.src = "https://www.youtube.com/iframe_api";
+  s.onerror = () => showThumbnail(current);
+  document.head.append(s);
+}
 </script>
 </body>
 </html>
